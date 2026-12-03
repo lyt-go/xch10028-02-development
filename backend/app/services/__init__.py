@@ -8,6 +8,8 @@ from app.services.stratum_record import StratumRecordService
 from app.services.artifact_register import ArtifactRegisterService
 from app.services.feature_record import FeatureRecordService
 from app.services.photography_log import PhotographyLogService
+from app.services.reshoot_order import ReshootOrderService
+from app.services.photo_submission import PhotoSubmissionService
 from app.services.drawing_archive import DrawingArchiveService
 from app.services.soil_sample_tag import SoilSampleTagService
 from app.services.dating_test import DatingTestService
@@ -28,6 +30,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "artifact_register": ArtifactRegisterService(),
     "feature_record": FeatureRecordService(),
     "photography_log": PhotographyLogService(),
+    "reshoot_order": ReshootOrderService(),
+    "photo_submission": PhotoSubmissionService(),
     "drawing_archive": DrawingArchiveService(),
     "soil_sample_tag": SoilSampleTagService(),
     "dating_test": DatingTestService(),

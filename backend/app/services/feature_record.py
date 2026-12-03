@@ -23,13 +23,21 @@ class FeatureRecordService(BaseModuleService):
     ]
 
     def feature_media_overview(self, feature_id: int) -> dict[str, Any]:
-        """遗迹媒体档案概览：关联摄影和绘图。"""
+        """遗迹媒体档案概览：关联摄影和绘图。
+
+        当同一遗迹编号在不同探方存在同号遗迹时，摄影记录若带「所属探方」，
+        只计入本探方的照片；旧数据没有该字段时按拍摄对象编号兼容。
+        """
         entry = store.find(self.MODULE, feature_id)
         if entry is None:
             return {"ok": False, "message": f"遗迹 {feature_id} 不存在"}
         feat_code = entry.get("遗迹编号", "")
-        photos = [r for r in store.rows("photography_log")
-                  if str(r.get("拍摄对象", "")) == feat_code]
+        feat_trench = entry.get("所属探方", "")
+        photos = [
+            r for r in store.rows("photography_log")
+            if str(r.get("拍摄对象", "")) == feat_code
+            and str(r.get("所属探方", feat_trench) or feat_trench) == str(feat_trench)
+        ]
         drawings = [r for r in store.rows("drawing_archive")
                     if str(r.get("绘图对象", "")) == feat_code]
         return {
